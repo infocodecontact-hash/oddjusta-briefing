@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OddJusta — Briefing do Dia</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#0d0d0f;--bg2:#141417;--bg3:#1c1c21;--bg4:#222228;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#f0ede8;--muted:#8a8a96;--faint:#4a4a54;
+  --accent:#65DAFA;--accent-dim:rgba(101,218,250,0.12);--accent-border:rgba(101,218,250,0.28);
+  --green:#4caf7d;--green-bg:rgba(76,175,125,0.12);
+  --red:#e05c5c;--red-bg:rgba(224,92,92,0.12);
+  --amber:#e09a3a;--amber-bg:rgba(224,154,58,0.12);
+  --blue:#5b9cf6;--blue-bg:rgba(91,156,246,0.1);
+  --font-body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',system-ui,sans-serif;
+  --font-display:'Barlow Condensed',-apple-system,BlinkMacSystemFont,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.65;min-height:100vh}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--border2);background:var(--bg2);position:sticky;top:0;z-index:100}
+.tab{padding:14px 28px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all .15s;background:none;border-top:none;border-left:none;border-right:none}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-content{display:none}.tab-content.active{display:block}
+
+/* FORM */
+.form-page{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.form-section{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:1.5rem;overflow:hidden}
+.form-section-header{background:var(--bg3);padding:.7rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.form-section-title{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent)}
+.form-section-sub{font-size:11px;color:var(--muted)}
+.form-body{padding:1rem 1.25rem}
+.frow{display:grid;gap:12px;margin-bottom:12px}
+.frow.c2{grid-template-columns:1fr 1fr}
+.frow.c3{grid-template-columns:1fr 1fr 1fr}
+.frow.c4{grid-template-columns:1fr 1fr 1fr 1fr}
+.frow:last-child{margin-bottom:0}
+label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+input[type=text],input[type=date],textarea,select{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:8px 11px;color:var(--text);font-family:var(--font-body);font-size:14px;outline:none;transition:border-color .15s}
+input[type=text]:focus,input[type=date]:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:70px;line-height:1.6}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+
+/* TAG INPUT */
+.tag-wrap{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:6px 8px;min-height:40px;cursor:text;transition:border-color .15s}
+.tag-wrap:focus-within{border-color:var(--accent)}
+.chip{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.chip.out{background:var(--red-bg);color:var(--red);border:1px solid rgba(224,92,92,.2)}
+.chip.doubt{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(224,154,58,.2)}
+.chip.ok{background:var(--green-bg);color:var(--green);border:1px solid rgba(76,175,125,.2)}
+.chip button{background:none;border:none;cursor:pointer;color:inherit;opacity:.7;font-size:12px;padding:0;line-height:1}
+.chip button:hover{opacity:1}
+.tag-input{background:none;border:none;outline:none;color:var(--text);font-family:var(--font-body);font-size:14px;min-width:120px;flex:1}
+
+/* FORM DOTS */
+.dots-row{display:flex;flex-wrap:wrap;gap:8px}
+.dot-item{display:flex;flex-direction:column;gap:4px;align-items:center}
+.dot-item label{font-size:9px;margin:0}
+.dot-sel{width:52px;background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:5px 4px;color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-align:center;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer}
+.dot-sel:focus{border-color:var(--accent)}
+.dot-opp{width:52px;background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:4px 5px;color:var(--muted);font-family:'Barlow',sans-serif;font-size:11px;text-align:center;text-transform:uppercase;outline:none}
+.dot-opp:focus{border-color:var(--accent)}
+
+/* H2H */
+.h2h-rows{display:flex;flex-direction:column;gap:8px}
+.h2h-row{display:grid;grid-template-columns:100px 1fr 80px 150px 28px;gap:8px;align-items:center}
+.next-rows{display:flex;flex-direction:column;gap:8px}
+.next-row{display:grid;grid-template-columns:1fr 1fr 28px;gap:8px;align-items:center}
+.btn-icon{background:none;border:1px solid var(--border2);border-radius:5px;padding:5px 8px;color:var(--muted);cursor:pointer;font-size:13px;transition:all .15s}
+.btn-icon:hover{border-color:var(--red);color:var(--red)}
+.btn-add{background:none;border:1px solid var(--border2);border-radius:6px;padding:7px 14px;color:var(--muted);cursor:pointer;font-size:11px;letter-spacing:1px;text-transform:uppercase;transition:all .15s;margin-top:8px}
+.btn-add:hover{border-color:var(--accent);color:var(--accent)}
+
+/* GAME BLOCK WRAPPER */
+.game-block{background:var(--bg2);border:1px solid var(--border);border-radius:12px;margin-bottom:1.5rem;overflow:hidden}
+.game-block-header{background:var(--bg3);padding:.7rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.game-block-num{font-family:var(--font-display);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent)}
+.btn-remove-game{background:none;border:1px solid var(--border2);border-radius:5px;padding:4px 10px;color:var(--muted);cursor:pointer;font-size:11px;letter-spacing:1px;text-transform:uppercase;transition:all .15s}
+.btn-remove-game:hover{border-color:var(--red);color:var(--red)}
+
+/* ADD GAME BUTTON */
+.add-game-wrap{text-align:center;margin-bottom:1.5rem}
+.btn-add-game{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:12px 32px;border-radius:8px;cursor:pointer;transition:all .15s}
+.btn-add-game:hover{background:rgba(101,218,250,.22)}
+
+/* GENERATE */
+.generate-wrap{text-align:center;padding:1rem 0 0}
+.btn-generate{background:var(--accent);color:#000;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:14px 48px;border:none;border-radius:8px;cursor:pointer;transition:opacity .15s}
+.btn-generate:hover{opacity:.85}
+
+/* PREVIEW */
+.preview-page{max-width:820px;margin:0 auto;padding:2rem 1.25rem 4rem}
+.top-bar{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--accent);padding-bottom:1rem;margin-bottom:2.5rem}
+.logo{font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.logo span{color:var(--text)}
+.top-date{font-size:13px;color:var(--muted);text-align:right;line-height:1.8}
+.top-date strong{color:var(--text);font-weight:500}
+.match-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:2rem}
+.match-card-header{background:var(--bg3);padding:.6rem 1.25rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.game-num-p{font-family:var(--font-display);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.league-info{font-size:12px;color:var(--muted);letter-spacing:.5px;margin-left:10px}
+.kickoff-badge{background:var(--accent-dim);color:var(--accent);font-size:12px;font-weight:600;padding:3px 10px;border-radius:4px;border:1px solid var(--accent-border)}
+.versus-row{padding:1.25rem 1.25rem .75rem;display:flex;align-items:center;gap:14px}
+.team-name{font-family:var(--font-display);font-size:34px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--text);flex:1}
+.team-name.away{text-align:right}
+.vs-sep{font-family:var(--font-display);font-size:13px;font-weight:600;color:var(--faint);letter-spacing:2px;white-space:nowrap}
+.odds-section{padding:0 1.25rem 1rem}
+.odds-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.odds-table{width:100%;border-collapse:collapse}
+.odds-table th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:500;padding:5px 10px;background:var(--bg3);text-align:center;border:1px solid var(--border)}
+.odds-table th:first-child{text-align:left}
+.odds-table td{padding:8px 10px;text-align:center;border:1px solid var(--border);font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--text)}
+.odds-table td:first-child{font-family:var(--font-body);font-size:12px;font-weight:500;color:var(--muted);text-align:left}
+.odds-home{color:var(--accent)!important}
+.odds-draw{color:var(--muted)!important;font-size:17px!important}
+.odds-away{color:var(--green)!important}
+.divider{border:none;border-top:1px solid var(--border);margin:0}
+.sb{padding:.9rem 1.25rem;border-bottom:1px solid var(--border)}
+.sb:last-child{border-bottom:none}
+.sl{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-weight:500}
+.st{font-size:14px;color:#c8c4be;line-height:1.7}
+.two-col{display:grid;grid-template-columns:1fr 1fr}
+.two-col .sb{border-right:1px solid var(--border)}
+.two-col .sb:last-child{border-right:none}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;padding:4px 10px;border-radius:4px;font-weight:500}
+.badge-out{background:var(--red-bg);color:var(--red);border:1px solid rgba(224,92,92,.2)}
+.badge-doubt{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(224,154,58,.2)}
+.badge-ok{background:var(--green-bg);color:var(--green);border:1px solid rgba(76,175,125,.2)}
+.form-row-p{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.form-team-p{font-size:12px;color:var(--muted);width:80px;flex-shrink:0}
+.fdots{display:flex;gap:4px;flex-wrap:wrap}
+.fdot{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:34px}
+.fdot-circle{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.fdot-opp{font-size:10px;color:var(--faint);text-align:center;max-width:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot-v{background:var(--green-bg);color:var(--green);border:1px solid rgba(76,175,125,.3)}
+.dot-e{background:var(--amber-bg);color:var(--amber);border:1px solid rgba(224,154,58,.3)}
+.dot-d{background:var(--red-bg);color:var(--red);border:1px solid rgba(224,92,92,.3)}
+.h2h-table{width:100%;border-collapse:collapse;font-size:13px}
+.h2h-table th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:5px 8px;text-align:left;border-bottom:1px solid var(--border)}
+.h2h-table td{padding:7px 8px;border-bottom:1px solid var(--border);color:#c8c4be}
+.h2h-table td.score{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text)}
+.h2h-table tr:last-child td{border-bottom:none}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.next-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.7rem .9rem}
+.next-team{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.next-game{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border)}
+.next-game:last-child{border-bottom:none;padding-bottom:0}
+.next-game span{color:var(--text);font-size:12px}
+.prints-section{margin-top:2rem}
+.prints-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.prints-title{font-family:var(--font-display);font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.btn-dl-all{background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:5px;cursor:pointer;transition:background .15s}
+.btn-dl-all:hover{background:rgba(101,218,250,.22)}
+.btn-dl-all:disabled{opacity:.4;cursor:default}
+.prints-drop{border:2px dashed var(--border2);border-radius:10px;padding:2rem;text-align:center;color:var(--muted);cursor:pointer;transition:border-color .2s,background .2s;margin-bottom:1rem}
+.prints-drop:hover,.prints-drop.dragover{border-color:var(--accent);background:var(--accent-dim)}
+.drop-icon{font-size:28px;margin-bottom:8px}
+.prints-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.print-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.print-card img{width:100%;display:block;max-height:180px;object-fit:cover}
+.print-card-footer{padding:8px 10px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border)}
+.print-name{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.print-actions{display:flex;gap:6px}
+.btn-sm{font-size:10px;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:4px;cursor:pointer;border:1px solid var(--border2);background:transparent;color:var(--muted);transition:all .15s;white-space:nowrap}
+.btn-sm.dl{color:var(--green);border-color:rgba(76,175,125,.3)}
+.btn-sm.rm{color:var(--red);border-color:rgba(224,92,92,.3)}
+.footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;color:var(--faint)}
+.sec-divider{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:16px 0 8px;padding-top:4px;border-top:1px solid var(--border)}
+
+/* PDF EXPORT BUTTON */
+.pdf-bar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:1.5rem}
+.btn-pdf{background:var(--accent);color:#000;font-family:var(--font-display);font-size:14px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:10px 28px;border:none;border-radius:7px;cursor:pointer;transition:opacity .15s;display:flex;align-items:center;gap:8px}
+.btn-pdf:hover{opacity:.85}
+.btn-pdf svg{width:16px;height:16px;flex-shrink:0}
+.btn-dl-prints{background:transparent;color:var(--accent);font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:10px 22px;border:1px solid var(--accent-border);border-radius:7px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:8px}
+.btn-dl-prints:hover{background:var(--accent-dim)}
+.btn-dl-prints:disabled{opacity:.3;cursor:default}
+.btn-dl-prints svg{width:16px;height:16px;flex-shrink:0}
+
+/* PRINT / PDF STYLES */
+@media print {
+  .tabs,.pdf-bar,.prints-drop,#fileInput,.print-actions,.btn-dl-all{display:none!important}
+  #tab-editor{display:none!important}
+  #tab-preview{display:block!important}
+  body{background:#fff!important;color:#111!important;font-size:13px}
+  .preview-page{padding:1rem;max-width:100%}
+  .match-card{border:1px solid #ddd!important;background:#fff!important;break-inside:avoid;margin-bottom:1.2rem}
+  .match-card-header{background:#f5f5f5!important}
+  .versus-row .team-name{color:#111!important}
+  .game-num-p,.logo,.kickoff-badge{color:#000!important}
+  .logo{color:#000!important}
+  .logo span{color:#333!important}
+  .top-bar{border-bottom:2px solid #000!important}
+  .odds-table td,.odds-table th{border:1px solid #ddd!important}
+  .odds-table td{color:#111!important}
+  .odds-home{color:#0077cc!important}
+  .odds-away{color:#007a3d!important}
+  .odds-draw{color:#666!important}
+  .sb{border-bottom:1px solid #eee!important}
+  .sl{color:#555!important}
+  .st{color:#222!important}
+  .badge-out{background:#ffeaea!important;color:#c00!important;border-color:#ffcccc!important}
+  .badge-doubt{background:#fff5e0!important;color:#884400!important;border-color:#ffddaa!important}
+  .badge-ok{background:#eafaf2!important;color:#006633!important;border-color:#aaddcc!important}
+  .two-col .sb{border-right:1px solid #eee!important}
+  .h2h-table td,.h2h-table th{border-bottom:1px solid #eee!important;color:#222!important}
+  .h2h-table td.score{color:#111!important}
+  .next-card{background:#f8f8f8!important;border:1px solid #ddd!important}
+  .next-team{color:#0077aa!important}
+  .next-game{color:#444!important;border-bottom:1px solid #eee!important}
+  .next-game span{color:#111!important}
+  .fdot-circle{border:1px solid #ccc!important}
+  .dot-v{background:#e6f9ee!important;color:#006633!important}
+  .dot-e{background:#fff8e6!important;color:#885500!important}
+  .dot-d{background:#ffeaea!important;color:#cc0000!important}
+  .fdot-opp{color:#888!important}
+  .form-team-p{color:#666!important}
+  .prints-grid{grid-template-columns:repeat(3,1fr)!important}
+  .print-card{border:1px solid #ddd!important;background:#fff!important}
+  .print-card-footer{display:none!important}
+  .footer{color:#999!important;border-top:1px solid #ddd!important}
+  .kickoff-badge{background:#e8f7fc!important;border:1px solid #aaddee!important;color:#005577!important}
+}
+
+@media(max-width:600px){
+  .frow.c2,.frow.c3,.frow.c4,.two-col,.next-grid{grid-template-columns:1fr}
+  .h2h-row{grid-template-columns:1fr 1fr;gap:6px}
+  .team-name{font-size:22px}
+  .tab{padding:12px 14px;font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('editor')">✏️ &nbsp;Editar</button>
+  <button class="tab" onclick="switchTab('preview')">👁 &nbsp;Briefing</button>
+</div>
+
+<!-- EDITOR -->
+<div id="tab-editor" class="tab-content active">
+<div class="form-page">
+
+  <!-- HEADER -->
+  <div class="form-section">
+    <div class="form-section-header">
+      <span class="form-section-title">Cabeçalho</span>
+    </div>
+    <div class="form-body">
+      <div class="frow" style="grid-template-columns:200px 1fr">
+        <div><label>Data</label><input type="date" id="f-date"/></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME BLOCKS CONTAINER -->
+  <div id="games-container"></div>
+
+  <div class="add-game-wrap">
+    <button class="btn-add-game" onclick="addGame()">+ Adicionar jogo</button>
+  </div>
+
+  <div class="generate-wrap">
+    <button class="btn-generate" onclick="generate()">Gerar Briefing →</button>
+  </div>
+</div>
+</div>
+
+<!-- PREVIEW -->
+<div id="tab-preview" class="tab-content">
+<div class="preview-page">
+  <div class="pdf-bar">
+    <button class="btn-pdf" onclick="window.print()">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4V1h8v3M2 4h12a1 1 0 011 1v5a1 1 0 01-1 1h-2v4H4v-4H2a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>
+      Exportar PDF
+    </button>
+  </div>
+  <div class="top-bar">
+    <div class="logo">Odd<span>Justa</span></div>
+    <div class="top-date"><strong id="p-date">—</strong><br/>Briefing do dia</div>
+  </div>
+  <div id="p-games"></div>
+</div>
+
+</div>
+</div>
+
+<script>
+let gameCounter = 0;
+
+function addGame() {
+  gameCounter++;
+  const id = 'g' + gameCounter;
+  const container = document.getElementById('games-container');
+  const div = document.createElement('div');
+  div.className = 'game-block';
+  div.id = 'block-' + id;
+  div.innerHTML = gameBlockHTML(id, gameCounter);
+  container.appendChild(div);
+  initFormDots(id + '-home-form');
+  initFormDots(id + '-away-form');
+  addH2H(id);
+  addNext(id + '-next-home-rows');
+  addNext(id + '-next-away-rows');
+  syncLabels(id);
+}
+
+function removeGame(id) {
+  const el = document.getElementById('block-' + id);
+  if (el) el.remove();
+  renumberGames();
+}
+
+function renumberGames() {
+  document.querySelectorAll('.game-block').forEach((block, i) => {
+    const numEl = block.querySelector('.game-block-num');
+    if (numEl) numEl.textContent = 'Jogo ' + (i + 1);
+  });
+}
+
+function gameBlockHTML(id, num) {
+  return `
+  <div class="game-block-header">
+    <span class="game-block-num">Jogo ${num}</span>
+    <button class="btn-remove-game" onclick="removeGame('${id}')">✕ Remover</button>
+  </div>
+  <div class="form-body">
+    <div class="frow c3">
+      <div><label>Time da casa</label><input type="text" id="${id}-home" placeholder="Ex: Real Madrid" oninput="syncLabels('${id}')"/></div>
+      <div><label>Time visitante</label><input type="text" id="${id}-away" placeholder="Ex: Bayern" oninput="syncLabels('${id}')"/></div>
+      <div><label>Horário PT</label><input type="text" id="${id}-time" placeholder="Ex: 20:00"/></div>
+    </div>
+    <div class="frow c2">
+      <div><label>Fase / Ronda</label><input type="text" id="${id}-round" placeholder="Ex: Quartas de Final"/></div>
+      <div><label>Competição</label><input type="text" id="${id}-league" placeholder="Ex: Champions League"/></div>
+    </div>
+
+    <div class="sec-divider">Odds</div>
+    <div class="frow c3" style="margin-bottom:8px">
+      <div><label>Casa (1)</label><input type="text" id="${id}-o1" placeholder="—"/></div>
+      <div><label>Empate (X)</label><input type="text" id="${id}-ox" placeholder="—"/></div>
+      <div><label>Fora (2)</label><input type="text" id="${id}-o2" placeholder="—"/></div>
+    </div>
+    <div class="frow c3" style="margin-bottom:8px">
+      <div><label>Linha 1</label><input type="text" id="${id}-ou1-line" placeholder="Ex: 2.5"/></div>
+      <div><label>Over</label><input type="text" id="${id}-ou1-over" placeholder="—"/></div>
+      <div><label>Under</label><input type="text" id="${id}-ou1-under" placeholder="—"/></div>
+    </div>
+    <div class="frow c3">
+      <div><label>Linha 2</label><input type="text" id="${id}-ou2-line" placeholder="Ex: 3.5"/></div>
+      <div><label>Over</label><input type="text" id="${id}-ou2-over" placeholder="—"/></div>
+      <div><label>Under</label><input type="text" id="${id}-ou2-under" placeholder="—"/></div>
+    </div>
+
+    <div class="sec-divider">Forma recente — últimos 5 jogos</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Casa — <span id="${id}-lbl-home-form">Time da casa</span></div>
+    <div class="dots-row" id="${id}-home-form"></div>
+    <div style="font-size:11px;color:var(--muted);margin:12px 0 8px">Fora — <span id="${id}-lbl-away-form">Time visitante</span></div>
+    <div class="dots-row" id="${id}-away-form"></div>
+
+    <div class="sec-divider">Confronto direto</div>
+    <div class="h2h-rows" id="${id}-h2h-rows"></div>
+    <button class="btn-add" onclick="addH2H('${id}')">+ Adicionar jogo</button>
+
+    <div class="sec-divider">Desfalques & Retornos</div>
+    <div class="frow c2" style="margin-bottom:10px">
+      <div>
+        <label>Baixas confirmadas — <span id="${id}-lbl-home-out">Casa</span> <small style="text-transform:none;letter-spacing:0;opacity:.6">(Enter para adicionar)</small></label>
+        <div class="tag-wrap" onclick="this.querySelector('input').focus()">
+          <div id="${id}-tags-home-out"></div>
+          <input class="tag-input" placeholder="Nome do jogador..." onkeydown="handleTag(event,'${id}-tags-home-out','out')"/>
+        </div>
+      </div>
+      <div>
+        <label>Baixas confirmadas — <span id="${id}-lbl-away-out">Fora</span></label>
+        <div class="tag-wrap" onclick="this.querySelector('input').focus()">
+          <div id="${id}-tags-away-out"></div>
+          <input class="tag-input" placeholder="Nome do jogador..." onkeydown="handleTag(event,'${id}-tags-away-out','out')"/>
+        </div>
+      </div>
+    </div>
+    <div class="frow c2" style="margin-bottom:10px">
+      <div>
+        <label>Dúvidas — <span id="${id}-lbl-home-doubt">Casa</span></label>
+        <div class="tag-wrap" onclick="this.querySelector('input').focus()">
+          <div id="${id}-tags-home-doubt"></div>
+          <input class="tag-input" placeholder="Nome do jogador..." onkeydown="handleTag(event,'${id}-tags-home-doubt','doubt')"/>
+        </div>
+      </div>
+      <div>
+        <label>Dúvidas — <span id="${id}-lbl-away-doubt">Fora</span></label>
+        <div class="tag-wrap" onclick="this.querySelector('input').focus()">
+          <div id="${id}-tags-away-doubt"></div>
+          <input class="tag-input" placeholder="Nome do jogador..." onkeydown="handleTag(event,'${id}-tags-away-doubt','doubt')"/>
+        </div>
+      </div>
+    </div>
+    <div class="frow c2">
+      <div>
+        <label>Retornos — <span id="${id}-lbl-home-ok">Casa</span></label>
+        <div class="tag-wrap" onclick="this.querySelector('input').focus()">
+          <div id="${id}-tags-home-ok"></div>
+          <input class="tag-input" placeholder="Nome do jogador..." onkeydown="handleTag(event,'${id}-tags-home-ok','ok')"/>
+        </div>
+      </div>
+      <div>
+        <label>Retornos — <span id="${id}-lbl-away-ok">Fora</span></label>
+        <div class="tag-wrap" onclick="this.querySelector('input').focus()">
+          <div id="${id}-tags-away-ok"></div>
+          <input class="tag-input" placeholder="Nome do jogador..." onkeydown="handleTag(event,'${id}-tags-away-ok','ok')"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-divider">Escalações</div>
+    <div class="frow c2">
+      <div><label>Casa</label><textarea id="${id}-lineup-home" placeholder="Ex: Neuer; Stanisic, Upamecano..."></textarea></div>
+      <div><label>Fora</label><textarea id="${id}-lineup-away" placeholder="Ex: Raya; Timber, Saliba..."></textarea></div>
+    </div>
+
+    <div class="sec-divider">Contexto</div>
+    <div class="frow c2">
+      <div><label>Casa</label><textarea id="${id}-ctx-home" placeholder="Momento do time da casa..."></textarea></div>
+      <div><label>Fora</label><textarea id="${id}-ctx-away" placeholder="Momento do time visitante..."></textarea></div>
+    </div>
+
+    <div class="sec-divider">Próximos jogos</div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:6px">Casa</div>
+    <div class="next-rows" id="${id}-next-home-rows"></div>
+    <button class="btn-add" onclick="addNext('${id}-next-home-rows')">+ Adicionar</button>
+    <div style="font-size:11px;color:var(--muted);margin:12px 0 6px">Fora</div>
+    <div class="next-rows" id="${id}-next-away-rows"></div>
+    <button class="btn-add" onclick="addNext('${id}-next-away-rows')">+ Adicionar</button>
+  </div>`;
+}
+
+function syncLabels(id) {
+  const home = document.getElementById(id+'-home')?.value || 'Casa';
+  const away = document.getElementById(id+'-away')?.value || 'Fora';
+  ['form','out','doubt','ok'].forEach(s => {
+    const h = document.getElementById(id+'-lbl-home-'+s);
+    const a = document.getElementById(id+'-lbl-away-'+s);
+    if(h) h.textContent = home;
+    if(a) a.textContent = away;
+  });
+}
+
+function initFormDots(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    el.innerHTML += `
+      <div class="dot-item">
+        <label>J${5-i}</label>
+        <select class="dot-sel">
+          <option value="V">V</option>
+          <option value="E">E</option>
+          <option value="D">D</option>
+        </select>
+        <input class="dot-opp" type="text" placeholder="OPO" maxlength="4"/>
+      </div>`;
+  }
+}
+
+function handleTag(e, cid, type) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = e.target.value.trim().replace(/,$/, '');
+    if (!val) return;
+    addTag(cid, val, type);
+    e.target.value = '';
+  } else if (e.key === 'Backspace' && !e.target.value) {
+    const chips = document.querySelectorAll('#'+cid+' .chip');
+    if (chips.length) chips[chips.length-1].remove();
+  }
+}
+
+function addTag(cid, val, type) {
+  const c = document.getElementById(cid);
+  const chip = document.createElement('div');
+  chip.className = 'chip ' + type;
+  chip.innerHTML = `${val} <button onclick="this.parentElement.remove()">✕</button>`;
+  c.appendChild(chip);
+}
+
+function getTags(cid) {
+  return Array.from(document.querySelectorAll('#'+cid+' .chip')).map(c => c.textContent.replace('✕','').trim());
+}
+
+function addH2H(gid) {
+  const c = document.getElementById(gid+'-h2h-rows');
+  if (!c) return;
+  const row = document.createElement('div');
+  row.className = 'h2h-row';
+  row.innerHTML = `
+    <input type="text" placeholder="Data"/>
+    <input type="text" placeholder="Competição"/>
+    <input type="text" placeholder="Local"/>
+    <input type="text" placeholder="Resultado (2-1)"/>
+    <button class="btn-icon" onclick="this.parentElement.remove()">✕</button>`;
+  c.appendChild(row);
+}
+
+function getH2H(gid) {
+  return Array.from(document.querySelectorAll('#'+gid+'-h2h-rows .h2h-row')).map(r => {
+    const inp = r.querySelectorAll('input');
+    return {date:inp[0].value, comp:inp[1].value, local:inp[2].value, score:inp[3].value};
+  }).filter(r => r.score);
+}
+
+function addNext(rowsId) {
+  const c = document.getElementById(rowsId);
+  if (!c) return;
+  const row = document.createElement('div');
+  row.className = 'next-row';
+  row.innerHTML = `
+    <input type="text" placeholder="Competição / Jornada"/>
+    <input type="text" placeholder="Data / Horário"/>
+    <button class="btn-icon" onclick="this.parentElement.remove()">✕</button>`;
+  c.appendChild(row);
+}
+
+function getNext(rowsId) {
+  return Array.from(document.querySelectorAll('#'+rowsId+' .next-row')).map(r => {
+    const inp = r.querySelectorAll('input');
+    return {comp:inp[0].value, date:inp[1].value};
+  }).filter(r => r.comp);
+}
+
+function getFormDots(cid) {
+  return Array.from(document.querySelectorAll('#'+cid+' .dot-item')).map(item => ({
+    result: item.querySelector('select').value,
+    opp: item.querySelector('input').value.toUpperCase() || '—'
+  }));
+}
+
+function v(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function generate() {
+  const rawDate = document.getElementById('f-date').value;
+  let displayDate = '—';
+  if (rawDate) {
+    const [y,m,d] = rawDate.split('-');
+    displayDate = `${d} / ${m} / ${y}`;
+  }
+  document.getElementById('p-date').textContent = displayDate;
+
+  const blocks = document.querySelectorAll('.game-block');
+  let html = '';
+  blocks.forEach((block, i) => {
+    const id = block.id.replace('block-', '');
+    html += buildGame(id, i + 1);
+  });
+  document.getElementById('p-games').innerHTML = html;
+  switchTab('preview');
+}
+
+function buildGame(id, num) {
+  const home = v(id+'-home') || 'Casa';
+  const away = v(id+'-away') || 'Fora';
+  const time = v(id+'-time') || '—';
+  const round = v(id+'-round') || '';
+  const league = v(id+'-league') || '';
+  const leagueStr = [league, round].filter(Boolean).join(' · ');
+  const o1 = v(id+'-o1'), ox = v(id+'-ox'), o2 = v(id+'-o2');
+  const ou1l=v(id+'-ou1-line'),ou1o=v(id+'-ou1-over'),ou1u=v(id+'-ou1-under');
+  const ou2l=v(id+'-ou2-line'),ou2o=v(id+'-ou2-over'),ou2u=v(id+'-ou2-under');
+  const lineupH=v(id+'-lineup-home'), lineupA=v(id+'-lineup-away');
+  const ctxH=v(id+'-ctx-home'), ctxA=v(id+'-ctx-away');
+  const homeForm=getFormDots(id+'-home-form');
+  const awayForm=getFormDots(id+'-away-form');
+  const h2h=getH2H(id);
+  const tagsHout=getTags(id+'-tags-home-out');
+  const tagsAout=getTags(id+'-tags-away-out');
+  const tagsHdoubt=getTags(id+'-tags-home-doubt');
+  const tagsAdoubt=getTags(id+'-tags-away-doubt');
+  const tagsHok=getTags(id+'-tags-home-ok');
+  const tagsAok=getTags(id+'-tags-away-ok');
+  const nextH=getNext(id+'-next-home-rows');
+  const nextA=getNext(id+'-next-away-rows');
+
+  const dotHtml = (dots) => dots.map(d=>`
+    <div class="fdot">
+      <div class="fdot-circle dot-${d.result.toLowerCase()}">${d.result}</div>
+      <div class="fdot-opp">${d.opp}</div>
+    </div>`).join('');
+
+  const ouRow = (line, over, under) => line ? `
+    <tr>
+      <td>Over/Under</td>
+      <td style="color:var(--text)">${over||'—'}</td>
+      <td style="color:var(--muted);font-size:17px">${under||'—'}</td>
+    <td style="font-size:14px;color:var(--muted);font-family:var(--font-body);font-weight:500">${line}</td>
+    </tr>` : '';
+
+  const badgesBlock = (out, doubt, ok) => {
+    const all = [
+      ...out.map(t=>`<span class="badge badge-out">${t}</span>`),
+      ...doubt.map(t=>`<span class="badge badge-doubt">${t}</span>`),
+      ...ok.map(t=>`<span class="badge badge-ok">${t}</span>`)
+    ];
+    return all.length ? all.join('') : '<span style="font-size:12px;color:var(--faint)">—</span>';
+  };
+
+  return `
+  <div class="match-card">
+    <div class="match-card-header">
+      <div>
+        <span class="game-num-p">Jogo ${num}</span>
+        ${leagueStr ? `<span class="league-info">${leagueStr}</span>` : ''}
+      </div>
+      <span class="kickoff-badge">${time} PT</span>
+    </div>
+    <div class="versus-row">
+      <div class="team-name">${home}</div>
+      <div class="vs-sep">VS</div>
+      <div class="team-name away">${away}</div>
+    </div>
+    <div class="odds-section">
+      <div class="odds-label">Odds — OddJusta Exchange</div>
+      <table class="odds-table">
+        <thead>
+          <tr><th>Mercado</th><th>${home}</th><th>Empate</th><th>${away}</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Match Odds</td>
+            <td class="odds-home">${o1||'—'}</td>
+            <td class="odds-draw">${ox||'—'}</td>
+            <td class="odds-away">${o2||'—'}</td>
+          </tr>
+          <tr>
+            <td></td>
+            <th style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--bg3);text-align:center;border:1px solid var(--border)">Over</th>
+            <th style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--bg3);text-align:center;border:1px solid var(--border)">Under</th>
+            <th style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--bg3);text-align:center;border:1px solid var(--border)">Linha</th>
+          </tr>
+          ${ouRow(ou1l,ou1o,ou1u)}
+          ${ouRow(ou2l,ou2o,ou2u)}
+        </tbody>
+      </table>
+    </div>
+    <hr class="divider"/>
+    <div class="sb">
+      <div class="sl">Forma recente — últimos 5 jogos</div>
+      <div class="form-row-p">
+        <div class="form-team-p">${home}</div>
+        <div class="fdots">${dotHtml(homeForm)}</div>
+      </div>
+      <div class="form-row-p" style="margin-bottom:0">
+        <div class="form-team-p">${away}</div>
+        <div class="fdots">${dotHtml(awayForm)}</div>
+      </div>
+    </div>
+    ${h2h.length ? `
+    <div class="sb">
+      <div class="sl">Confronto direto</div>
+      <table class="h2h-table">
+        <thead><tr><th>Data</th><th>Competição</th><th>Local</th><th class="score">Resultado</th></tr></thead>
+        <tbody>${h2h.map(r=>`<tr><td>${r.date}</td><td>${r.comp}</td><td>${r.local}</td><td class="score">${r.score}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>` : ''}
+    <div class="two-col">
+      <div class="sb">
+        <div class="sl">Baixas / Dúvidas — ${home}</div>
+        <div class="badges">${badgesBlock(tagsHout,tagsHdoubt,tagsHok)}</div>
+      </div>
+      <div class="sb">
+        <div class="sl">Baixas / Dúvidas — ${away}</div>
+        <div class="badges">${badgesBlock(tagsAout,tagsAdoubt,tagsAok)}</div>
+      </div>
+    </div>
+    ${(lineupH||lineupA) ? `
+    <div class="two-col">
+      ${lineupH ? `<div class="sb"><div class="sl">Escalação — ${home}</div><div class="st">${lineupH}</div></div>` : '<div class="sb"></div>'}
+      ${lineupA ? `<div class="sb"><div class="sl">Escalação — ${away}</div><div class="st">${lineupA}</div></div>` : '<div class="sb"></div>'}
+    </div>` : ''}
+    ${(ctxH||ctxA) ? `
+    <div class="sb">
+      <div class="sl">Contexto</div>
+      ${ctxH ? `<div class="st"><strong style="color:var(--text)">${home}</strong> — ${ctxH}</div>` : ''}
+      ${ctxA ? `<div class="st" style="margin-top:8px"><strong style="color:var(--text)">${away}</strong> — ${ctxA}</div>` : ''}
+    </div>` : ''}
+    ${(nextH.length||nextA.length) ? `
+    <div class="sb">
+      <div class="sl">Próximos jogos</div>
+      <div class="next-grid">
+        <div class="next-card">
+          <div class="next-team">${home}</div>
+          ${nextH.map(n=>`<div class="next-game">${n.comp}<span>${n.date||'A definir'}</span></div>`).join('')}
+        </div>
+        <div class="next-card">
+          <div class="next-team">${away}</div>
+          ${nextA.map(n=>`<div class="next-game">${n.comp}<span>${n.date||'A definir'}</span></div>`).join('')}
+        </div>
+      </div>
+    </div>` : ''}
+  </div>`;
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.tab')[name==='editor'?0:1].classList.add('active');
+}
+
+// INIT
+const pad = n => String(n).padStart(2,'0');
+const now = new Date();
+document.getElementById('f-date').value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+addGame();
+</script>
+</body>
+</html>
